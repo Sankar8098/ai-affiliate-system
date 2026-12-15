@@ -1,0 +1,36 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Affiliate System</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🤖 AI Affiliate System</h1><p>Phase 1 MVP • Manual approval mode • Instagram/DM disabled</p></header>
+<section class="card"><h2>Admin Token</h2><input id="token" type="password" placeholder="ADMIN_TOKEN (production)"><button onclick="saveToken()">Save Token</button></section>
+<section class="card"><h2>Automation Control</h2>
+<div id="status">Loading…</div>
+<div class="row">
+<button onclick="control('start')">▶ Start</button>
+<button onclick="control('pause')">⏸ Pause</button>
+<button onclick="control('resume')">↻ Resume</button>
+<button onclick="control('stop')">⏹ Stop</button>
+<button class="primary" onclick="pipeline()">🌅 Daily Pipeline Run</button>
+</div></section>
+
+<section class="card"><h2>Product Add Pannu</h2>
+<input id="name" placeholder="Product name">
+<div class="grid">
+<input id="price" type="number" placeholder="Price ₹">
+<input id="mrp" type="number" placeholder="MRP ₹">
+<input id="commission" type="number" placeholder="Commission %">
+<input id="rating" type="number" step="0.1" placeholder="Rating">
+<input id="reviews" type="number" placeholder="Reviews">
+<select id="platform"><option>meesho</option><option>amazon</option><option>flipkart</option><option>network</option></select>
+</div>
+<input id="affiliate" placeholder="Affiliate link (neenga create panninadhu)">
+<button class="primary" onclick="addProduct()">Product Add + Score</button>
+</section>
+
+<section class="card"><h2>Products (Score order)</h2><div id="products"></div></section>
+<section class="card"><h2>Video Preview + Publish Queue</h2><div id="queue"></div><video id="preview" controls style="width:100%;max-height:480px;display:none"></video></section>
+<section class="card"><h2>Resource Usage</h2><pre id="metrics"></pre></section>
+<section class="card"><h2>Analytics</h2><pre id="analytics"></pre></section>
+<section class="card"><h2>Automation Logs</h2><pre id="logs"></pre></section>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.venv/
+data/*.db
+data/uploads/*
+data/outputs/*
+!data/uploads/.gitkeep
+!data/outputs/.gitkeep
