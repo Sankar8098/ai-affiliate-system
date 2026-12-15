@@ -1,9 +1,18 @@
 const $=id=>document.getElementById(id);
-function saveToken(){localStorage.setItem('admin_token',$('token').value);refresh()}
+async function saveToken(){
+  const t=$('token').value.trim().replace(/^["']|["']$/g,'');
+  if(!t){$('token-msg').textContent='⚠️ Token empty. Railway Variables-la irundhu ADMIN_TOKEN copy panni paste pannunga.';return}
+  localStorage.setItem('admin_token',t);
+  $('token-msg').textContent='⏳ Token check panren…';
+  try{await api('/api/status');$('token-msg').textContent='✅ Token save aayiduchu, login success!';refresh()}
+  catch(e){$('token-msg').textContent='❌ Token wrong. Railway → ai-affiliate-system service → Variables → ADMIN_TOKEN full value copy pannunga (space illama).'}
+}
 function authHeaders(){const t=localStorage.getItem('admin_token')||'';return t?{'X-Admin-Token':t}:{}}
 async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...authHeaders()},...opts});if(!r.ok)throw new Error(await r.text());return r.json()}
 async function refresh(){
-  const s=await api('/api/status');
+  let s;
+  try{s=await api('/api/status')}
+  catch(e){$('status').innerHTML='🔒 Admin token save pannunga (mela). Token wrong-na inga error varum.';return}
   $('status').innerHTML=`State: <b>${s.automation_state}</b> • Mode: <b>${s.mode}</b><br>Instagram: ${s.instagram_enabled?'ON':'OFF 🔒'} • DM: ${s.dm_enabled?'ON':'OFF 🔒'}<br>TTS: ${s.tts_provider}<br>Products: ${s.products} • Clicks: ${s.clicks}`;
   const ps=await api('/api/products');
   $('products').innerHTML=ps.map(p=>`<div class="product"><b>${p.name}</b> ${p.is_sample?'(SAMPLE)':''}<br>
