@@ -1,7 +1,7 @@
-import asyncio, csv, datetime as dt, hashlib, hmac, io, json, os, shutil, subprocess
+import asyncio, csv, datetime as dt, hashlib, hmac, io, json, os, subprocess
 from urllib.parse import urlparse
 from pathlib import Path
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Request, BackgroundTasks, Header
+from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Request, Header
 from fastapi.responses import FileResponse, RedirectResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
@@ -11,9 +11,8 @@ from sqlalchemy.exc import IntegrityError
 from . import config
 from .db import Base, engine, get_db, SessionLocal, ensure_columns
 from .models import Product, ContentJob, PublishQueue, CommentEvent, ClickEvent, AutomationLog
-from .services import log, get_setting, set_setting, slugify, score_product, tamil_script, caption_for, detect_keyword, link_for, IST, parse_hhmm
-from .video import render_reel
-from .tts import synthesize_tamil, TTSError
+from .services import log, get_setting, set_setting, slugify, score_product, caption_for, detect_keyword, link_for, IST, parse_hhmm
+from .tts import synthesize_tamil
 from . import instagram
 from .worker import worker_loop, recover_stale_jobs
 from .pipeline import run_daily_pipeline
