@@ -6,7 +6,7 @@ or own voice present) -> queue video render job -> worker renders -> publish que
 import datetime as dt, hashlib, json, os
 from . import config
 from .models import Product, ContentJob
-from .services import log, score_product, tamil_script, caption_for, ist_slots_for_today, valid_affiliate_link
+from .services import log, score_product, ist_slots_for_today, valid_affiliate_link
 from .ai_script import generate_content
 from .tts import synthesize_tamil
 
