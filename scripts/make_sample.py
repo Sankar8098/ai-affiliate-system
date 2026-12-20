@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from app import config
 from app.db import Base, engine, SessionLocal, ensure_columns
 from app.models import Product
-from app.services import score_product, tamil_script, caption_for, slugify
+from app.services import score_product, tamil_script, caption_for
 from app.video import render_reel
 
 def sample_image(path):
